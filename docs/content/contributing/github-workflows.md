@@ -9,7 +9,7 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 
 ---
 
-## Android Build (`android-build.yml`)
+## Android Build (`android-ci.yml`)
 
 **Trigger:** Pull requests targeting `main` that touch any of the following paths:
 
@@ -168,7 +168,7 @@ Validates formatting of all Gradle Kotlin DSL build files using two tools:
 
 ---
 
-## iOS Build (`ios-build.yml`)
+## iOS Build (`ios-ci.yml`)
 
 **Trigger:** Pull requests targeting `main` that touch any of the following paths:
 
