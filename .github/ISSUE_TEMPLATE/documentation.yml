@@ -1,3 +1,4 @@
+
 name: "📚 Report a documentation issue"
 description: "Missing information in our docs? Report a documentation issue"
 title: "📚 "
@@ -18,10 +19,18 @@ body:
     attributes:
       label: Related links
       description: >-
-        List links to affected sections of [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/),
-        screenshots if needed, and optionally related open or closed [issues](https://github.com/godot-mobile-plugins/godot-oauth2/issues).
+        List links to affected sections of [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/) and optionally related open or closed [issues](https://github.com/godot-mobile-plugins/godot-oauth2/issues).
     validations:
       required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: >-
+        Optionally attach screenshots to help illustrate the documentation issue.
+    validations:
+      required: false
 
   - type: textarea
     id: proposed-change
@@ -43,6 +52,5 @@ body:
           required: true
         - label: I have searched the existing discussions
           required: true
-        - label: I have attached links or screenshots for affected sections.
+        - label: I have provided links to the affected documentation sections
           required: true
-        
