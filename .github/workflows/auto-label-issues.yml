@@ -1,3 +1,4 @@
+
 #
 # © 2026-present https://github.com/cengiz-pz
 #
@@ -7,7 +8,7 @@ name: Auto Label Issues
 on:
   issues:
     types:
-        - opened
+      - opened
 
 jobs:
   triage:
@@ -19,26 +20,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-
-      - name: Set up Python
+        with:
+          sparse-checkout: .github/config/labels.yml
+          
+      - name: Setup Python
         uses: actions/setup-python@v6
         with:
           python-version: 3.x
 
       - name: Install Dependencies
-        run: pip install pyyaml google-genai requests
+        run: pip install pyyaml google-genai
 
       - name: Analyze Issue and Apply Labels
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           REPO: ${{ github.repository }}
         run: |
           python - <<'EOF'
-          import os, yaml, json, requests
+          import os, yaml, json, subprocess
           from google import genai
           from google.genai import types
 
@@ -54,7 +57,12 @@ jobs:
           valid_label_names = list(valid_labels.keys())
 
           # 2. Configure Gemini
-          client = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+          client = genai.Client(
+              api_key=os.environ['GEMINI_API_KEY'],
+              http_options=types.HttpOptions(
+                  api_version='v1beta'
+              )
+          )
 
           prompt = f"""
           You are an automated triage assistant for a Godot game engine plugin GitHub repository dealing with Android,
@@ -104,23 +112,22 @@ jobs:
 
           print(f"Applying labels: {selected_labels}")
 
-          # 4. Apply to GitHub Issue via GitHub REST API
-          repo = os.environ['REPO']
-          issue_number = os.environ['ISSUE_NUMBER']
-          token = os.environ['GITHUB_TOKEN']
-
-          url = f"https://api.github.com/repos/{repo}/issues/{issue_number}/labels"
-          headers = {
-              "Accept": "application/vnd.github+json",
-              "Authorization": f"Bearer {token}",
-              "X-GitHub-Api-Version": "2022-11-28"
-          }
-
-          res = requests.post(url, headers=headers, json={"labels": selected_labels})
-
-          if res.status_code != 200:
-              print(f"Failed to apply labels: {res.text}")
+          # 4. Apply labels to GitHub Issue via GitHub CLI
+          try:
+              subprocess.run(
+                  [
+                      "gh", "issue", "edit",
+                      os.environ['ISSUE_NUMBER'],
+                      "--repo", os.environ['REPO'],
+                      "--add-label", ",".join(selected_labels)
+                  ],
+                  check=True,
+                  env=os.environ
+              )
+          except subprocess.CalledProcessError as e:
+              print(f"Failed to apply labels: {e}")
               exit(1)
 
           print("Labels successfully applied to the issue.")
           EOF
+          
