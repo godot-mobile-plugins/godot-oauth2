@@ -16,7 +16,9 @@ enum Provider {
 	## Provider configuration presets for GitHub
 	GITHUB,
 	## Provider configuration presets for Auth0
-	AUTH0
+	AUTH0,
+	## Provider configuration presets for X (formerly Twitter)
+	X
 }
 
 const PROVIDER_PRESETS = {
@@ -60,6 +62,15 @@ const PROVIDER_PRESETS = {
 		ProviderConfig.AUTH_ENDPOINT_PROPERTY: "https://%s/authorize",
 		ProviderConfig.TOKEN_ENDPOINT_PROPERTY: "https://%s/oauth/token",
 		ProviderConfig.SCOPES_PROPERTY: ["openid", "profile", "email", "offline_access"],
+		ProviderConfig.PKCE_ENABLED_PROPERTY: true,
+		ProviderConfig.PARAMS_PROPERTY: {}
+	},
+	Provider.X:
+	{
+		ProviderConfig.AUTH_ENDPOINT_PROPERTY: "https://x.com/i/oauth2/authorize",
+		ProviderConfig.TOKEN_ENDPOINT_PROPERTY: "https://api.x.com/2/oauth2/token",
+		# offline.access is required for X to issue a refresh token
+		ProviderConfig.SCOPES_PROPERTY: ["tweet.read", "users.read", "offline.access"],
 		ProviderConfig.PKCE_ENABLED_PROPERTY: true,
 		ProviderConfig.PARAMS_PROPERTY: {}
 	}
