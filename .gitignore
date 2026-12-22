@@ -1,5 +1,5 @@
 #
-# © 2024-present https://github.com/cengiz-pz
+# Copyright (c) 2024-present Godot Mobile Plugins (https://github.com/godot-mobile-plugins)
 #
 
 # General
@@ -51,6 +51,10 @@ local.properties
 *.dblite
 ios/godot/
 
+# Godot editor downloaded for headless integration tests
+addon/godot-editor/
+addon/gmp-menu/
+
 # Xcode
 xcuserdata/
 
@@ -58,7 +62,7 @@ xcuserdata/
 .DS_Store
 
 # documentation
-site/
+site
 
 # Node
 node_modules/

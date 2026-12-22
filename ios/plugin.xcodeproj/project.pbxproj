@@ -97,7 +97,7 @@
 			path = test;
 			sourceTree = "<group>";
 		};
-		07DF21832F3EE11600E2725C /* src */ = {
+		5C0A1E2B3D4F5A6B7C8D9E11 /* main */ = {
 			isa = PBXGroup;
 			children = (
 				077F7D232FB0D9E600B50C57 /* OAuth2InMemoryKeychainBackend.h */,
@@ -112,13 +112,21 @@
 				07DF21812F3EE11600E2725C /* oauth2_plugin_bootstrap.mm */,
 				07DF21822F3EE11600E2725C /* oauth2_plugin-Bridging-Header.h */,
 			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		07DF21832F3EE11600E2725C /* src */ = {
+			isa = PBXGroup;
+			children = (
+				5C0A1E2B3D4F5A6B7C8D9E11 /* main */,
+				07D030552FB098DC003306A5 /* test */,
+			);
 			path = src;
 			sourceTree = "<group>";
 		};
 		90CAAA8B24E71FF10013969F = {
 			isa = PBXGroup;
 			children = (
-				07D030552FB098DC003306A5 /* test */,
 				07DF21832F3EE11600E2725C /* src */,
 				90CAAA9524E71FF10013969F /* Products */,
 				90CAAAA824E72A8A0013969F /* Frameworks */,
@@ -272,10 +280,10 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/oauth2_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -339,6 +347,7 @@
 					"$(inherited)",
 					"-undefined",
 					"dynamic_lookup",
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
@@ -372,10 +381,10 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/oauth2_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -430,6 +439,7 @@
 					"$(inherited)",
 					"-undefined",
 					"dynamic_lookup",
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
@@ -496,7 +506,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -550,7 +560,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -568,9 +578,9 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -634,7 +644,7 @@
 				PRODUCT_MODULE_NAME = oauth2_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/oauth2_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/oauth2_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "oauth2_plugin-Swift.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
@@ -651,9 +661,9 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
-				IPHONEOS_DEPLOYMENT_TARGET = 14.3;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -708,7 +718,7 @@
 				PRODUCT_MODULE_NAME = oauth2_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/oauth2_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/oauth2_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "oauth2_plugin-Swift.h";
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
