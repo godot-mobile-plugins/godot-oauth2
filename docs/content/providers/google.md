@@ -20,5 +20,6 @@ Follow these steps to configure your app:
 
 - Supports PKCE (enabled by default).
 - Offline access and refresh tokens are supported.
+- Supports the [device flow](../features/device-flow.md) with an OAuth client of type **TVs and Limited Input devices**, which requires the client secret.
 
 Default scopes: openid, profile, email.

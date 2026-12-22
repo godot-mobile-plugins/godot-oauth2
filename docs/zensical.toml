@@ -31,10 +31,12 @@ nav = [
         { "Discord" = "providers/discord.md" },
         { "Github" = "providers/github.md" },
         { "Auth0" = "providers/auth0.md" },
+        { "X" = "providers/x.md" },
         { "Custom" = "providers/custom.md" }
     ]},
     { "Features" = [
-        { "In-App Browser Authentication" = "features/inapp-browser-auth.md" }
+        { "In-App Browser Authentication" = "features/inapp-browser-auth.md" },
+        { "Device Flow" = "features/device-flow.md" }
     ]},
     { "Troubleshooting" = [
         { "Android" = "troubleshooting/android.md" },

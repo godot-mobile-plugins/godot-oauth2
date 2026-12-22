@@ -224,7 +224,7 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 - `common/config/*.properties`
 - `ios/config/*.properties`
 
-**Runner:** `ubuntu-22.04`
+**Runner:** `ubuntu-24.04`
 
 **What it does:** Validates that all `.properties` configuration files comply with the repository's EditorConfig rules (final newlines and no trailing whitespace) using **editorconfig-checker**.
 
@@ -266,6 +266,19 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 | Run RuboCop | Runs `rubocop --config .github/config/.rubocop.yml script` |
 | Install editorconfig-checker | Uses the shared `.github/actions/install-ec` composite action |
 | Verify EditorConfig | Runs `editorconfig-checker` on all `.sh` and `.rb` files under `script/` |
+
+## YAML Style
+
+**Workflow file:** `yaml-style.yml`
+
+**Trigger:** Pull requests targeting `main` that touch any `.yml` or `.yaml` file under `.github/`.
+
+**Runner:** `ubuntu-24.04`
+
+**What it does:** Validates the repository's YAML files and GitHub Actions workflows using two tools:
+
+1. **yamllint** - checks all YAML files under `.github/` against the configuration at `.github/config/.yamllint.yml`.
+2. **actionlint** - validates the syntax of the GitHub Actions workflows.
 
 ## Shared Composite Actions
 

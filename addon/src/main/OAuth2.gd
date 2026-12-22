@@ -21,7 +21,25 @@ signal auth_error(error_msg: String)
 ## Emitted when the user closes the browser without completing authentication.
 signal auth_cancelled
 
+## Emitted by [method authorize_device] once the provider has issued a device code.
+## Show [param user_code] to the user and ask them to enter it at
+## [param verification_uri] on another device (for example their phone or computer).
+## [param verification_uri_complete] is the verification URI with the code already
+## included, or an empty string if the provider does not supply one; it is suitable
+## for a QR code. The code expires after [param expires_in] seconds.
+signal device_code_received(
+	user_code: String, verification_uri: String, verification_uri_complete: String, expires_in: int
+)
+
 const PLUGIN_SINGLETON_NAME: String = "@pluginName@"
+
+const DEVICE_CODE_GRANT_TYPE: String = "urn:ietf:params:oauth:grant-type:device_code"
+## Polling interval used when the provider does not specify one (RFC 8628).
+const DEFAULT_DEVICE_POLL_INTERVAL: float = 5.0
+## Seconds added to the polling interval when the provider asks to slow down (RFC 8628).
+const DEVICE_SLOW_DOWN_INCREMENT: float = 5.0
+## Device code lifetime used when the provider does not specify one.
+const DEFAULT_DEVICE_CODE_LIFETIME: int = 900
 
 # -- Browser mode --------------------------------------------------------------
 
@@ -56,6 +74,9 @@ enum BrowserMode {
 
 @export var provider_auth_endpoint: String = ""
 @export var provider_token_endpoint: String = ""
+## Device authorization endpoint used by [method authorize_device].
+## Leave empty if the provider does not support the device flow.
+@export var provider_device_authorization_endpoint: String = ""
 
 @export var provider_domain: String = "":
 	set = _set_provider_domain
@@ -111,6 +132,7 @@ enum BrowserMode {
 
 var auth_endpoint_format: String = ""
 var token_endpoint_format: String = ""
+var device_authorization_endpoint_format: String = ""
 
 var _client_id: String = ""
 var _client_secret: String = ""
@@ -124,6 +146,13 @@ var _code_verifier: String
 var _plugin_singleton: Object
 
 var _using_in_app_browser: bool = false
+
+var _device_http_request: HTTPRequest
+var _device_poll_timer: Timer
+var _device_code: String = ""
+var _device_poll_interval: float = DEFAULT_DEVICE_POLL_INTERVAL
+var _device_deadline_msec: int = 0
+var _device_flow_active: bool = false
 
 # ═════════════════════════════════════════════════════════════════════════════
 # Lifecycle – fully automatic, no developer action required
@@ -267,8 +296,45 @@ func authorize() -> void:
 ## Safe to call in EXTERNAL mode (no-op) so callers need no mode check.
 func cancel_auth() -> void:
 	_state = ""
+	_stop_device_flow()
 	if _using_in_app_browser and _plugin_singleton and _plugin_singleton.has_method("cancel_auth_session"):
 		_plugin_singleton.cancel_auth_session()
+
+
+## Starts the OAuth 2.0 device authorization flow (RFC 8628).
+## Use it on devices where signing in through a browser is impractical, such as
+## TVs and consoles, or when no redirect URI is available.
+## Emits [signal device_code_received] with a code for the user to enter on another
+## device, then polls the provider until the user approves or denies the request.
+## Ends with [signal auth_success] or [signal auth_error].
+## No browser, redirect URI or Deeplink node is needed.
+## Call [method cancel_auth] to stop waiting for the user.
+func authorize_device() -> void:
+	var config: ProviderConfig = _get_current_config()
+	if config.get_device_authorization_endpoint().is_empty():
+		auth_error.emit("Device flow is not supported by the configured provider")
+		return
+	if config.get_token_endpoint().is_empty() or _client_id.is_empty():
+		auth_error.emit("Configuration Invalid: Missing endpoint or client_id")
+		return
+
+	_stop_device_flow()
+	_setup_device_flow()
+	_device_flow_active = true
+	auth_started.emit()
+
+	var params := {"client_id": _client_id}
+	if not config.get_scopes().is_empty():
+		params["scope"] = " ".join(config.get_scopes())
+
+	var __error := _device_http_request.request(
+		config.get_device_authorization_endpoint(),
+		["Content-Type: application/x-www-form-urlencoded", "Accept: application/json"],
+		HTTPClient.METHOD_POST,
+		_encode_form(params)
+	)
+	if __error != OK:
+		_fail_device_flow("Device authorization request could not be sent. Error %d" % __error)
 
 
 ## Manually persists a session when the provider does not return an id_token
@@ -467,6 +533,143 @@ func _process_auth_params(params: Dictionary) -> void:
 
 
 # ═════════════════════════════════════════════════════════════════════════════
+# Internal — device flow
+# ═════════════════════════════════════════════════════════════════════════════
+
+
+func _setup_device_flow() -> void:
+	if not _device_http_request:
+		_device_http_request = HTTPRequest.new()
+		add_child(_device_http_request)
+		_device_http_request.request_completed.connect(_on_device_request_completed)
+	if not _device_poll_timer:
+		_device_poll_timer = Timer.new()
+		_device_poll_timer.one_shot = true
+		add_child(_device_poll_timer)
+		_device_poll_timer.timeout.connect(_poll_device_token)
+
+
+func _stop_device_flow() -> void:
+	_device_flow_active = false
+	_device_code = ""
+	if _device_poll_timer:
+		_device_poll_timer.stop()
+	if _device_http_request:
+		_device_http_request.cancel_request()
+
+
+func _fail_device_flow(a_message: String) -> void:
+	_stop_device_flow()
+	auth_error.emit(a_message)
+
+
+func _schedule_device_poll() -> void:
+	# Timer.start() needs a positive wait time.
+	_device_poll_timer.start(maxf(_device_poll_interval, 0.01))
+
+
+func _poll_device_token() -> void:
+	if not _device_flow_active or _device_code.is_empty():
+		return
+	if Time.get_ticks_msec() >= _device_deadline_msec:
+		_fail_device_flow("Device code expired before the user completed authorization")
+		return
+
+	var params := {
+		"client_id": _client_id,
+		"grant_type": DEVICE_CODE_GRANT_TYPE,
+		"device_code": _device_code,
+	}
+	if not _client_secret.is_empty():
+		params["client_secret"] = _client_secret
+
+	var __error := _device_http_request.request(
+		_get_current_config().get_token_endpoint(),
+		["Content-Type: application/x-www-form-urlencoded", "Accept: application/json"],
+		HTTPClient.METHOD_POST,
+		_encode_form(params)
+	)
+	if __error != OK:
+		_fail_device_flow("Device token request could not be sent. Error %d" % __error)
+
+
+func _on_device_request_completed(result, response_code, _headers, body) -> void:
+	if not _device_flow_active:
+		return
+
+	# Providers report polling states with different HTTP status codes (for example
+	# Google answers authorization_pending with 428), so the JSON body is checked
+	# before the status code.
+	var data: Variant = null
+	if result == HTTPRequest.RESULT_SUCCESS:
+		data = JSON.parse_string(body.get_string_from_utf8())
+
+	if _device_code.is_empty():
+		_handle_device_code_response(result, response_code, data)
+	else:
+		_handle_device_token_response(result, response_code, data)
+
+
+func _handle_device_code_response(result: int, response_code: int, data: Variant) -> void:
+	if not data is Dictionary or data.has("error") or response_code >= 400:
+		_fail_device_flow(_describe_failure("Device authorization request failed", result, response_code, data))
+		return
+
+	var device_code: String = str(data.get("device_code", ""))
+	var user_code: String = str(data.get("user_code", ""))
+	# Google returns "verification_url" instead of the standard "verification_uri".
+	var verification_uri: String = str(data.get("verification_uri", data.get("verification_url", "")))
+	if device_code.is_empty() or user_code.is_empty() or verification_uri.is_empty():
+		_fail_device_flow("Device authorization response is missing device_code, user_code or verification_uri")
+		return
+
+	var expires_in: int = int(data.get("expires_in", DEFAULT_DEVICE_CODE_LIFETIME))
+	_device_code = device_code
+	_device_poll_interval = float(data.get("interval", DEFAULT_DEVICE_POLL_INTERVAL))
+	_device_deadline_msec = Time.get_ticks_msec() + expires_in * 1000
+
+	device_code_received.emit(user_code, verification_uri, str(data.get("verification_uri_complete", "")), expires_in)
+	if _device_flow_active:
+		_schedule_device_poll()
+
+
+func _handle_device_token_response(result: int, response_code: int, data: Variant) -> void:
+	if data is Dictionary and data.has("access_token"):
+		_stop_device_flow()
+		_complete_token_response(data)
+		return
+
+	var error_code: String = str(data.get("error", "")) if data is Dictionary else ""
+	match error_code:
+		"authorization_pending":
+			_schedule_device_poll()
+		"slow_down":
+			_device_poll_interval += DEVICE_SLOW_DOWN_INCREMENT
+			_schedule_device_poll()
+		"access_denied":
+			_fail_device_flow(str(data.get("error_description", "The user denied the authorization request")))
+		"expired_token":
+			_fail_device_flow("Device code expired before the user completed authorization")
+		_:
+			_fail_device_flow(_describe_failure("Device token request failed", result, response_code, data))
+
+
+func _describe_failure(a_prefix: String, a_result: int, a_response_code: int, a_data: Variant) -> String:
+	if a_data is Dictionary and a_data.has("error"):
+		return "%s: %s" % [a_prefix, a_data.get("error_description", a_data["error"])]
+	if a_result != HTTPRequest.RESULT_SUCCESS:
+		return "%s. Request result %d" % [a_prefix, a_result]
+	return "%s. HTTP %d" % [a_prefix, a_response_code]
+
+
+func _encode_form(a_params: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	for key in a_params:
+		parts.append("%s=%s" % [str(key).uri_encode(), str(a_params[key]).uri_encode()])
+	return "&".join(parts)
+
+
+# ═════════════════════════════════════════════════════════════════════════════
 # Internal — token exchange
 # ═════════════════════════════════════════════════════════════════════════════
 
@@ -514,6 +717,10 @@ func _on_token_request_completed(result, response_code, _headers, body) -> void:
 		auth_error.emit(data.get("error_description", "Token Error"))
 		return
 
+	_complete_token_response(data)
+
+
+func _complete_token_response(data: Dictionary) -> void:
 	_save_tokens_securely(data)
 	auth_success.emit(data)
 
@@ -588,6 +795,7 @@ func _get_current_config() -> ProviderConfig:
 	if provider == OAuth2Config.Provider.CUSTOM:
 		cfg.set_auth_endpoint(provider_auth_endpoint)
 		cfg.set_token_endpoint(provider_token_endpoint)
+		cfg.set_device_authorization_endpoint(provider_device_authorization_endpoint)
 		cfg.set_scopes(provider_scopes)
 		cfg.set_pkce_enabled(provider_pkce_enabled)
 		cfg.set_params(provider_parameters)
@@ -661,18 +869,22 @@ func _set_provider_domain(value: String) -> void:
 		provider_auth_endpoint = auth_endpoint_format % provider_domain
 	if not token_endpoint_format.is_empty() and not value.is_empty():
 		provider_token_endpoint = token_endpoint_format % provider_domain
+	if not device_authorization_endpoint_format.is_empty() and not value.is_empty():
+		provider_device_authorization_endpoint = device_authorization_endpoint_format % provider_domain
 	provider_domain = value
 
 
 func _reset_provider_configuration() -> void:
 	provider_auth_endpoint = ""
 	provider_token_endpoint = ""
+	provider_device_authorization_endpoint = ""
 	provider_domain = ""
 	provider_scopes = []
 	provider_pkce_enabled = true
 	provider_parameters = {}
 	auth_endpoint_format = ""
 	token_endpoint_format = ""
+	device_authorization_endpoint_format = ""
 
 
 func _set_provider_configuration(a_provider: OAuth2Config.Provider) -> void:
@@ -687,6 +899,12 @@ func _set_provider_configuration(a_provider: OAuth2Config.Provider) -> void:
 		provider_token_endpoint = ""
 	else:
 		provider_token_endpoint = cfg.get_token_endpoint()
+	if cfg.get_device_authorization_endpoint().contains("%s"):
+		device_authorization_endpoint_format = cfg.get_device_authorization_endpoint()
+		provider_device_authorization_endpoint = ""
+	else:
+		device_authorization_endpoint_format = ""
+		provider_device_authorization_endpoint = cfg.get_device_authorization_endpoint()
 	provider_domain = ""
 	provider_scopes = cfg.get_scopes()
 	provider_pkce_enabled = cfg.is_pkce_enabled()

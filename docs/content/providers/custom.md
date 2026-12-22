@@ -13,6 +13,7 @@ You must manually provide:
 
 - Authorization endpoint
 - Token endpoint
+- Optional device authorization endpoint, for the [device flow](../features/device-flow.md)
 - Scopes
 - Optional PKCE setting
 - Optional extra parameters

@@ -13,18 +13,27 @@
 
 <br>
 
+<table>
+	<tr>
+		<td width="99999" align="center">Development of this project is entirely funded by the community. <b><a href="https://github.com/sponsors/cengiz-pz">Consider donating to support!</a></b></td>
+	</tr>
+</table>
+
+<br>
+
 # <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-oauth2/main/addon/src/main/icon.png" width="24"> Godot OAuth 2.0 Plugin
 
 A Godot plugin that provides a unified GDScript interface for OAuth 2.0 authentication flows on Android and iOS.
 
-It supports popular OAuth providers via presets (Google, Apple, GitHub, Discord, Auth0) as well as fully custom OAuth2 providers, with built-in PKCE, deep link handling, and secure token storage through native platform integrations.
+It supports popular OAuth providers via presets (Google, Apple, GitHub, Discord, Auth0, X) as well as fully custom OAuth2 providers, with built-in PKCE, deep link handling, and secure token storage through native platform integrations.
 
 **Key Features**:
 
 - Unified OAuth 2.0 API for Android and iOS
-- Built-in provider presets (Google, Apple, GitHub, Discord, Auth0)
+- Built-in provider presets (Google, Apple, GitHub, Discord, Auth0, X)
 - Custom OAuth2 provider support
 - PKCE (Proof Key for Code Exchange) support
+- **Device flow** (RFC 8628) for TVs, consoles and other devices without a convenient browser
 - **In-App Browser authentication** (Chrome Custom Tab on Android, ASWebAuthenticationSession on iOS)
 - Deep link–based redirect handling
 - Secure token storage via native platform plugins
@@ -164,6 +173,25 @@ In addition to `auth_success` and `auth_error`, the `auth_cancelled` signal is e
 
 <br>
 
+<a name="device-flow"></a>
+
+## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-oauth2/main/addon/src/main/icon.png" width="20"> Device Flow
+
+Call `authorize_device()` to let users sign in on a second device, such as their phone, instead of in your game. The `device_code_received` signal gives you a code and a URL to show; the plugin then polls the provider and emits `auth_success` once the user approves. No browser, redirect URI or `Deeplink` node is needed.
+
+```
+func _ready():
+	oauth2.device_code_received.connect(_on_device_code_received)
+	oauth2.authorize_device()
+
+func _on_device_code_received(user_code, verification_uri, verification_uri_complete, expires_in):
+	$CodeLabel.text = "Go to %s and enter %s" % [verification_uri, user_code]
+```
+
+The Google, GitHub and Auth0 presets support the device flow. For a custom provider, set `provider_device_authorization_endpoint`. See the [Device Flow documentation](https://godot-mobile-plugins.github.io/godot-oauth2/features/device-flow/) for provider setup.
+
+<br>
+
 <a name="documentation"></a>
 
 # <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-oauth2/main/addon/src/main/icon.png" width="24"> Documentation
@@ -200,7 +228,7 @@ Explore the plugin documentation for a deep dive into features:
 
 Developed by [Cengiz](https://github.com/cengiz-pz)
 
-Based on [Godot Mobile Plugin Template v7](https://github.com/godot-mobile-plugins/godot-plugin-template/tree/v7)
+Based on [Godot Mobile Plugin Template v9](https://github.com/godot-mobile-plugins/godot-plugin-template/tree/v9)
 
 Original repository: [Godot OAuth 2.0 Plugin](https://github.com/godot-mobile-plugins/godot-oauth2)
 
