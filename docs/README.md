@@ -33,6 +33,7 @@ It supports popular OAuth providers via presets (Google, Apple, GitHub, Discord,
 - Built-in provider presets (Google, Apple, GitHub, Discord, Auth0, X)
 - Custom OAuth2 provider support
 - PKCE (Proof Key for Code Exchange) support
+- **Device flow** (RFC 8628) for TVs, consoles and other devices without a convenient browser
 - **In-App Browser authentication** (Chrome Custom Tab on Android, ASWebAuthenticationSession on iOS)
 - Deep link–based redirect handling
 - Secure token storage via native platform plugins
@@ -169,6 +170,25 @@ func _on_cancel_button_pressed():
 ### Signals emitted in IN_APP mode
 
 In addition to `auth_success` and `auth_error`, the `auth_cancelled` signal is emitted when the user closes the in-app browser without completing authentication. This maps to the user tapping **Cancel** in the Chrome Custom Tab or dismissing the ASWebAuthenticationSession sheet.
+
+<br>
+
+<a name="device-flow"></a>
+
+## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-oauth2/main/addon/src/main/icon.png" width="20"> Device Flow
+
+Call `authorize_device()` to let users sign in on a second device, such as their phone, instead of in your game. The `device_code_received` signal gives you a code and a URL to show; the plugin then polls the provider and emits `auth_success` once the user approves. No browser, redirect URI or `Deeplink` node is needed.
+
+```
+func _ready():
+	oauth2.device_code_received.connect(_on_device_code_received)
+	oauth2.authorize_device()
+
+func _on_device_code_received(user_code, verification_uri, verification_uri_complete, expires_in):
+	$CodeLabel.text = "Go to %s and enter %s" % [verification_uri, user_code]
+```
+
+The Google, GitHub and Auth0 presets support the device flow. For a custom provider, set `provider_device_authorization_endpoint`. See the [Device Flow documentation](https://godot-mobile-plugins.github.io/godot-oauth2/features/device-flow/) for provider setup.
 
 <br>
 

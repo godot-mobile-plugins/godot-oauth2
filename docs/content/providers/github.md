@@ -18,5 +18,6 @@ Follow these steps to configure your app:
 
 - PKCE is optional (disabled by default).
 - Custom URI schemes are supported.
+- Supports the [device flow](../features/device-flow.md) once **Device Flow** is enabled in the OAuth app settings.
 
 Default scopes: read:user, user:email.

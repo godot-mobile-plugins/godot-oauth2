@@ -15,6 +15,7 @@ It supports popular OAuth providers via presets (Google, Apple, GitHub, Discord,
 - Built-in provider presets (Google, Apple, GitHub, Discord, Auth0, X)
 - Custom OAuth2 provider support
 - PKCE (Proof Key for Code Exchange) support
+- **Device flow** (RFC 8628) for TVs, consoles and other devices without a convenient browser
 - Deep link–based redirect handling
 - Secure token storage via native platform plugins
 - Session-based token management

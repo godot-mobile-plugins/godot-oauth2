@@ -19,5 +19,6 @@ Follow these steps to configure your app:
 
 - Requires setting the Provider Domain in the plugin.
 - Supports PKCE (enabled).
+- Supports the [device flow](../features/device-flow.md) once the **Device Code** grant is enabled for the application.
 
 Default scopes: openid, profile, email, offline_access.

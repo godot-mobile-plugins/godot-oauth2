@@ -26,6 +26,8 @@ const PROVIDER_PRESETS = {
 	{
 		ProviderConfig.AUTH_ENDPOINT_PROPERTY: "https://accounts.google.com/o/oauth2/v2/auth",
 		ProviderConfig.TOKEN_ENDPOINT_PROPERTY: "https://oauth2.googleapis.com/token",
+		# Device flow requires a "TVs and Limited Input devices" OAuth client
+		ProviderConfig.DEVICE_AUTHORIZATION_ENDPOINT_PROPERTY: "https://oauth2.googleapis.com/device/code",
 		ProviderConfig.SCOPES_PROPERTY: ["openid", "profile", "email"],
 		ProviderConfig.PKCE_ENABLED_PROPERTY: true,
 		ProviderConfig.PARAMS_PROPERTY: {"access_type": "offline", "prompt": "consent"}
@@ -52,6 +54,8 @@ const PROVIDER_PRESETS = {
 	{
 		ProviderConfig.AUTH_ENDPOINT_PROPERTY: "https://github.com/login/oauth/authorize",
 		ProviderConfig.TOKEN_ENDPOINT_PROPERTY: "https://github.com/login/oauth/access_token",
+		# Device flow must be enabled in the OAuth app settings
+		ProviderConfig.DEVICE_AUTHORIZATION_ENDPOINT_PROPERTY: "https://github.com/login/device/code",
 		ProviderConfig.SCOPES_PROPERTY: ["read:user", "user:email"],
 		ProviderConfig.PKCE_ENABLED_PROPERTY: false,  # GitHub doesn't strictly enforce PKCE but supports state
 		ProviderConfig.PARAMS_PROPERTY: {}
@@ -61,6 +65,7 @@ const PROVIDER_PRESETS = {
 		# Domain must be set for AUTH0
 		ProviderConfig.AUTH_ENDPOINT_PROPERTY: "https://%s/authorize",
 		ProviderConfig.TOKEN_ENDPOINT_PROPERTY: "https://%s/oauth/token",
+		ProviderConfig.DEVICE_AUTHORIZATION_ENDPOINT_PROPERTY: "https://%s/oauth/device/code",
 		ProviderConfig.SCOPES_PROPERTY: ["openid", "profile", "email", "offline_access"],
 		ProviderConfig.PKCE_ENABLED_PROPERTY: true,
 		ProviderConfig.PARAMS_PROPERTY: {}
