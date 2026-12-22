@@ -23,4 +23,3 @@ jobs:
         with:
           config-file: .github/config/labels.yml
           delete-other-labels: true
-          token: ${{ secrets.GITHUB_TOKEN }}
