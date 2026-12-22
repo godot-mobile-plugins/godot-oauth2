@@ -35,7 +35,8 @@ nav = [
         { "Custom" = "providers/custom.md" }
     ]},
     { "Features" = [
-        { "In-App Browser Authentication" = "features/inapp-browser-auth.md" }
+        { "In-App Browser Authentication" = "features/inapp-browser-auth.md" },
+        { "Device Flow" = "features/device-flow.md" }
     ]},
     { "Troubleshooting" = [
         { "Android" = "troubleshooting/android.md" },
