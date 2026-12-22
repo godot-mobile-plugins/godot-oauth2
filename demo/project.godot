@@ -17,7 +17,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 config/name="OAuth 2.0 Demo"
 config/tags=PackedStringArray("android", "demo", "ios", "oauth", "plugin")
 run/main_scene="uid://daro5x6n3pd26"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://assets/oauth2-android.png"
 
 [debug]
@@ -34,7 +34,7 @@ window/handheld/orientation=1
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/DeeplinkPlugin/plugin.cfg", "res://addons/OAuth2Plugin/plugin.cfg")
+enabled=PackedStringArray("res://addons/DeeplinkPlugin/plugin.cfg", "res://addons/GMPShared/menu/plugin.cfg", "res://addons/OAuth2Plugin/plugin.cfg")
 
 [rendering]
 

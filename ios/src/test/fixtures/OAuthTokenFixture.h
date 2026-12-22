@@ -28,57 +28,57 @@ NS_ASSUME_NONNULL_BEGIN
 // ---------------------------------------------------------------------------
 
 /** A plausible but fictional JWT access token (~200 chars). */
-@property (class, nonatomic, readonly) NSString *sampleAccessToken;
+@property(class, nonatomic, readonly) NSString *sampleAccessToken;
 
 /** A plausible refresh token in Google's opaque format. */
-@property (class, nonatomic, readonly) NSString *sampleRefreshToken;
+@property(class, nonatomic, readonly) NSString *sampleRefreshToken;
 
 /** A plausible but fictional JWT id_token. */
-@property (class, nonatomic, readonly) NSString *sampleIdToken;
+@property(class, nonatomic, readonly) NSString *sampleIdToken;
 
 /** An access token with Unicode characters to stress-test encoding. */
-@property (class, nonatomic, readonly) NSString *unicodeToken;
+@property(class, nonatomic, readonly) NSString *unicodeToken;
 
 /** A 4 096-character string that exercises large value storage. */
-@property (class, nonatomic, readonly) NSString *longToken;
+@property(class, nonatomic, readonly) NSString *longToken;
 
 // ---------------------------------------------------------------------------
 #pragma mark - Key name segments
 // ---------------------------------------------------------------------------
 
 /** Bare key segment for access tokens: @"access_token" */
-@property (class, nonatomic, readonly) NSString *accessTokenSegment;
+@property(class, nonatomic, readonly) NSString *accessTokenSegment;
 
 /** Bare key segment for refresh tokens: @"refresh_token" */
-@property (class, nonatomic, readonly) NSString *refreshTokenSegment;
+@property(class, nonatomic, readonly) NSString *refreshTokenSegment;
 
 /** Bare key segment for id tokens: @"id_token" */
-@property (class, nonatomic, readonly) NSString *idTokenSegment;
+@property(class, nonatomic, readonly) NSString *idTokenSegment;
 
 /**
  * Bare key segment for expiry timestamps: @"expires_at"
  * Must end with exactly this string for cleanupExpiredTokens to recognise it.
  */
-@property (class, nonatomic, readonly) NSString *expiresAtSegment;
+@property(class, nonatomic, readonly) NSString *expiresAtSegment;
 
 // ---------------------------------------------------------------------------
 #pragma mark - Prefixed keys (provider:user:<segment>)
 // ---------------------------------------------------------------------------
 
 /** @"google:user_test123:access_token" */
-@property (class, nonatomic, readonly) NSString *googleAccessTokenKey;
+@property(class, nonatomic, readonly) NSString *googleAccessTokenKey;
 
 /** @"google:user_test123:refresh_token" */
-@property (class, nonatomic, readonly) NSString *googleRefreshTokenKey;
+@property(class, nonatomic, readonly) NSString *googleRefreshTokenKey;
 
 /** @"google:user_test123:id_token" */
-@property (class, nonatomic, readonly) NSString *googleIdTokenKey;
+@property(class, nonatomic, readonly) NSString *googleIdTokenKey;
 
 /** @"google:user_test123:expires_at" */
-@property (class, nonatomic, readonly) NSString *googleExpiresAtKey;
+@property(class, nonatomic, readonly) NSString *googleExpiresAtKey;
 
 /** The shared colon-terminated prefix for the google:user_test123 group. */
-@property (class, nonatomic, readonly) NSString *googleTokenGroupPrefix;
+@property(class, nonatomic, readonly) NSString *googleTokenGroupPrefix;
 
 // ---------------------------------------------------------------------------
 #pragma mark - Expiry helpers

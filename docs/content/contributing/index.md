@@ -84,8 +84,9 @@ Thank you for your interest in contributing to the Godot OAuth2 Plugin! This gui
 │   ├-- ?.gradle.kts                         # Any extra iOS-specific Gradle configuration (configured in
 │   │                                        # ios/config/ios-build.properties) for the plugin goes here
 │   │
-│   ├-- src/                                 # iOS platform code
-│   ├-- test/                                # iOS test code
+│   ├-- src/
+│   │   ├-- main/                            # iOS platform code
+│   │   └-- test/                            # iOS test code
 │   ├-- plugin.xcodeproj/                    # Xcode project
 │   ├-- build/                               # iOS build outputs
 │   │

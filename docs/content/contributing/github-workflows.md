@@ -168,6 +168,25 @@ Validates formatting of all Gradle Kotlin DSL build files using two tools:
 
 ---
 
+## Integration Tests (`integration-ci.yml`)
+
+**Trigger:** Pull requests targeting `main` that touch any of the following paths:
+
+- `common/config/**`
+- `common/**/*.gradle.kts`
+- `common/build-logic/src/**`
+- `addon/config/**`
+- `addon/src/**`
+- `addon/**/*.gradle.kts`
+
+**Runner:** `ubuntu-24.04`
+
+**What it does:**
+
+Runs the GDScript integration tests in headless Godot by invoking the `runIntegrationTests` Gradle task from the `common` project directory. The task downloads the Godot editor for the version in `common/config/godot.properties`, assembles a test project from `addon/src/test/integration/` and the generated addon files, and runs every `test_*.gd` script under `addon/src/test/integration/tests/`. The OAuth2 node depends on the Deeplink plugin, so the test project uses minimal stand-ins for its `Deeplink` and `DeeplinkUrl` classes from `addon/src/test/integration/stubs/`.
+
+---
+
 ## iOS Build (`ios-ci.yml`)
 
 **Trigger:** Pull requests targeting `main` that touch any of the following paths:
@@ -242,7 +261,7 @@ Validates code style on all iOS source files. Three independent checks are run:
 - `common/config/*.properties`
 - `ios/config/*.properties`
 
-**Runner:** `ubuntu-22.04`
+**Runner:** `ubuntu-24.04`
 
 **What it does:**
 
@@ -288,6 +307,21 @@ Validates coding style for all shell and Ruby scripts under `script/`. Three too
 | Run RuboCop | Runs `rubocop --config .github/config/.rubocop.yml script` |
 | Install editorconfig-checker | Uses the shared `.github/actions/install-ec` composite action |
 | Verify EditorConfig | Runs `editorconfig-checker` on all `.sh` and `.rb` files under `script/` |
+
+---
+
+## YAML Style (`yaml-style.yml`)
+
+**Trigger:** Pull requests targeting `main` that touch any `.yml` or `.yaml` file under `.github/`.
+
+**Runner:** `ubuntu-24.04`
+
+**What it does:**
+
+Validates the repository's YAML files and GitHub Actions workflows using two tools:
+
+1. **yamllint** - checks all YAML files under `.github/` against the configuration at `.github/config/.yamllint.yml`.
+2. **actionlint** - validates the syntax of the GitHub Actions workflows.
 
 ---
 

@@ -8,7 +8,8 @@ body:
     attributes:
       label: Description
       description: >-
-        Describe the inconsistency or issue you found in [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/)
+        Describe the inconsistency or issue you found in
+        [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/)
         or indicate where improvement is needed. Explain the severity and impact.
     validations:
       required: true
@@ -18,8 +19,10 @@ body:
     attributes:
       label: Related links
       description: >-
-        List links to affected sections of [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/),
-        screenshots if needed, and optionally related open or closed [issues](https://github.com/godot-mobile-plugins/godot-oauth2/issues).
+        List links to affected sections of
+        [our documentation](https://godot-mobile-plugins.github.io/godot-oauth2/),
+        screenshots if needed, and optionally related open or closed
+        [issues](https://github.com/godot-mobile-plugins/godot-oauth2/issues).
     validations:
       required: true
 
@@ -45,4 +48,3 @@ body:
           required: true
         - label: I have attached links or screenshots for affected sections.
           required: true
-        
