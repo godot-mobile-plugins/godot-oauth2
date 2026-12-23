@@ -120,8 +120,10 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 | Step | Description |
 |------|-------------|
 | Checkout | Checks out the repository |
-| Install gdtoolkit | Creates a Python venv at `/opt/gdtoolkit`, installs `gdtoolkit`, adds it to `$GITHUB_PATH` |
-| Verify Formatting | Copies `.gdformatrc`, runs `gdformat --check` on addon and demo `.gd` files |
+| Setup Python | Installs Python 3.x |
+| Install gdtoolkit | Installs `gdtoolkit` |
+| Configure gdformat | Copies `.github/config/.gdformatrc` to `.gdformatrc` |
+| Verify Formatting | Runs `gdformat --check` on addon and demo `.gd` files |
 | Install editorconfig-checker | Uses the shared `.github/actions/install-ec` composite action |
 | Verify EditorConfig | Runs `editorconfig-checker` on all `.gd` files in addon and demo |
 
