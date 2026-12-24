@@ -145,11 +145,9 @@ provider_auth_endpoint = "https://discord.com/api/oauth2/authorize"
 provider_token_endpoint = "https://discord.com/api/oauth2/token"
 provider_scopes = PackedStringArray("identify", "email")
 android_client_id = "1452145666771128534"
-android_client_secret = "PveoIfZAQc3sfndz1H23q5gSzMzlbWvo"
 android_redirect_uri = "oauth2demo://auth/callback"
 android_deeplink_path = NodePath("Deeplink")
 ios_client_id = "1452145666771128534"
-ios_client_secret = "PveoIfZAQc3sfndz1H23q5gSzMzlbWvo"
 ios_redirect_uri = "oauth2demo://auth/callback"
 ios_deeplink_path = NodePath("../GitHubOAuth2/Deeplink")
 
@@ -165,11 +163,9 @@ provider_token_endpoint = "https://github.com/login/oauth/access_token"
 provider_scopes = PackedStringArray("read:user", "user:email")
 provider_pkce_enabled = false
 android_client_id = "Ov23lic9l6wvOe0ykb76"
-android_client_secret = "75d1ddad9ff5d4ab4a25f02646f158b3d3bc6839"
 android_redirect_uri = "oauth2demo://auth/callback"
 android_deeplink_path = NodePath("Deeplink")
 ios_client_id = "Ov23lic9l6wvOe0ykb76"
-ios_client_secret = "75d1ddad9ff5d4ab4a25f02646f158b3d3bc6839"
 ios_redirect_uri = "oauth2demo://auth/callback"
 ios_deeplink_path = NodePath("Deeplink")
 
