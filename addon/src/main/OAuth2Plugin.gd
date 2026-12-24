@@ -114,3 +114,4 @@ class IosExportPlugin extends EditorExportPlugin:
 		# Add any extra SPM dependencies here.
 
 		return __extra_dependencies
+

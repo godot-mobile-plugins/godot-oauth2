@@ -112,7 +112,7 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 
 **What it does:** Validates GDScript formatting across the addon and demo directories using two tools:
 
-1. **gdformat** (from [gdtoolkit](https://github.com/Scony/godot-gdscript-toolkit)) - checks formatting compliance with `--check` (dry run). The `.gdformatrc` configuration file is copied from `.github/config/` to the working directory before checking. Certain auto-generated files are excluded: `AdmobPlugin.gd` and `MediationNetwork.gd` in the addon, and `Main.gd` in the demo. Files under `demo/addons/` are also excluded.
+1. **gdformat** (from [gdtoolkit](https://github.com/Scony/godot-gdscript-toolkit)) - checks formatting compliance with `--check` (dry run). The `.gdformatrc` configuration file is copied from `.github/config/` to the working directory before checking. Files matching `*Plugin.gd` in the addon are excluded. Files under `demo/addons/` are also excluded.
 2. **editorconfig-checker** - verifies final newlines and no trailing whitespace on all `.gd` files (same exclusion for `demo/addons/`).
 
 **Steps summary:**
@@ -120,10 +120,8 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 | Step | Description |
 |------|-------------|
 | Checkout | Checks out the repository |
-| Setup Python | Installs Python 3.x |
-| Install gdtoolkit | Installs `gdtoolkit` |
-| Configure gdformat | Copies `.github/config/.gdformatrc` to `.gdformatrc` |
-| Verify Formatting | Runs `gdformat --check` on addon and demo `.gd` files |
+| Install gdtoolkit | Creates a Python venv at `/opt/gdtoolkit`, installs `gdtoolkit`, adds it to `$GITHUB_PATH` |
+| Verify Formatting | Copies `.gdformatrc`, runs `gdformat --check` on addon and demo `.gd` files |
 | Install editorconfig-checker | Uses the shared `.github/actions/install-ec` composite action |
 | Verify EditorConfig | Runs `editorconfig-checker` on all `.gd` files in addon and demo |
 
@@ -155,6 +153,23 @@ This document describes each GitHub Actions workflow in `.github/workflows/`, co
 | Run ktlint | Runs `ktlint` on all `*.gradle.kts` files in `addon/`, `android/`, and `common/` |
 | Install editorconfig-checker | Uses the shared `.github/actions/install-ec` composite action with version `3.6.1` |
 | Verify EditorConfig | Runs `editorconfig-checker` on the same set of files |
+
+## Integration Tests
+
+**Workflow file:** `integration-ci.yml`
+
+**Trigger:** Pull requests targeting `main` that touch any of the following paths:
+
+- `common/config/**`
+- `common/**/*.gradle.kts`
+- `common/build-logic/src/**`
+- `addon/config/**`
+- `addon/src/**`
+- `addon/**/*.gradle.kts`
+
+**Runner:** `ubuntu-24.04`
+
+**What it does:** Runs the GDScript integration tests in headless Godot by invoking the `runIntegrationTests` Gradle task from the `common` project directory. The task downloads the Godot editor for the version in `common/config/godot.properties`, assembles a test project from `addon/src/test/integration/` and the generated addon files, and runs every `test_*.gd` script under `addon/src/test/integration/tests/`. The OAuth2 node depends on the Deeplink plugin, so the test project uses minimal stand-ins for its `Deeplink` and `DeeplinkUrl` classes from `addon/src/test/integration/stubs/`.
 
 ## iOS Build
 

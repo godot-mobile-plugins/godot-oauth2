@@ -2,7 +2,6 @@
 # Copyright (c) 2026-present Godot Mobile Plugins (https://github.com/godot-mobile-plugins)
 #
 name: GDScript Code Style
-
 on:
   pull_request:
     branches:
@@ -10,42 +9,31 @@ on:
     paths:
       - addon/src/**/*.gd
       - demo/**/*.gd
-
 jobs:
   gdscript-style:
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-
-      - name: Setup Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: 3.x
-
       - name: Install gdtoolkit
         run: |
-          pip install gdtoolkit
-          gdformat --version
-
-      - name: Configure gdformat
-        run: cp .github/config/.gdformatrc .gdformatrc
-
+          python3 -m venv /opt/gdtoolkit
+          /opt/gdtoolkit/bin/pip install gdtoolkit
+          echo "/opt/gdtoolkit/bin" >> "$GITHUB_PATH"
+          /opt/gdtoolkit/bin/gdformat --version
       - name: Verify Formatting
         run: |
+          cp .github/config/.gdformatrc .gdformatrc
           echo "Checking GDScript formatting in addon directory..."
           find addon/src -type f -name "*.gd" ! -name "*Plugin.gd" -print0 | xargs -0 gdformat --check
-
           echo "Checking GDScript formatting in demo directory..."
           find demo -type f -name "*.gd" -not -path "demo/addons/*" -print0 | xargs -0 gdformat --check
-
       - name: Install editorconfig-checker
         uses: ./.github/actions/install-ec
-
       - name: Verify EditorConfig (Final Newline & Trailing Space)
-        run: |
+        run: |-
+          cp .github/config/.gdformatrc .gdformatrc
           echo "Running EditorConfig verification in addon directory..."
           find addon/src -type f -name "*.gd" -print0 | xargs -0 editorconfig-checker
-
           echo "Running EditorConfig verification in demo directory..."
           find demo -type f -name "*.gd" -not -path "demo/addons/*" -print0 | xargs -0 editorconfig-checker
