@@ -56,16 +56,28 @@ Try the **demo app** located in the `demo` directory.
 
 > **Before installing:** uninstall any previous version of this plugin. If installing both Android and iOS versions in the same project, ensure both use the same addon interface version.
 
-**Via AssetLib (recommended)**
-1. Search for `OAuth` in the Godot Editor's AssetLib and click **Download**. (AssetLib Links: [Android](https://godotengine.org/asset-library/asset/4601), [iOS](https://godotengine.org/asset-library/asset/4602))
+**Via GMP Menu (recommended)**
+1. If your project doesn't have [GMP Menu](https://github.com/godot-mobile-plugins/gmp-menu) yet, download its archive from [GitHub](https://github.com/godot-mobile-plugins/gmp-menu/releases) or the [Godot Asset Store](https://store.godotengine.org/asset/cengiz/gmp-menu) and copy the contents of its `res` folder into your project's root directory. Enable **GMP Menu** under **Project → Project Settings → Plugins** if it isn't enabled.
+2. Select **OAuth2 Plugin** from the editor's **GMP** menu. The menu lists each plugin version with the Godot versions it supports.
+3. Select a version and an archive type (Android, iOS or Multi), click **Download**, then click **Install**.
+4. Enable the plugin under **Project → Project Settings → Plugins**.
+
+**Manually**
+1. Download the Android, iOS or Multi (both) archive from [GitHub](https://github.com/godot-mobile-plugins/godot-oauth2/releases).
+2. Unzip it. Copy the contents of its `res` folder (`addons`, and `ios` for iOS) into your project's root directory, merging with existing folders. Older archives have no `res` folder: copy their contents as they are.
+3. Enable the plugin under **Project → Project Settings → Plugins**.
+
+**Via the Godot Asset Store (Godot 4.7 and later)**
+1. Search for `OAuth` in the Godot Editor's **Asset Store** tab, select the Android, iOS or Multi version and click **Download**. You can also download the archive from the [Asset Store page](https://store.godotengine.org/asset/cengiz/oauth2-plugin) and install it manually.
+2. In the install dialog, keep the default install folder (project root) and **Ignore asset root** checked, then click **Install**.
+3. Enable the plugin under **Project → Project Settings → Plugins**.
+
+**Via AssetLib (Godot 4.6 and earlier)**
+1. Search for `OAuth` in the Godot Editor's AssetLib and click **Download**. AssetLib has v1.1, which supports Godot 4.6; for other Godot versions, use GMP Menu or install manually. (AssetLib Links: [Android](https://godotengine.org/asset-library/asset/4601), [iOS](https://godotengine.org/asset-library/asset/4602))
 2. In the install dialog, keep the default install folder (project root) and **Ignore asset root** checked, then click **Install**.
 3. Enable the plugin under **Project → Project Settings → Plugins**.
 
 > If the installer warns about conflicting files when adding a second platform, you can safely ignore it — both platforms share the same addon code.
-
-**Manually**
-1. Download the release archive from [GitHub](https://github.com/godot-mobile-plugins/godot-oauth2/releases) and unzip it into your project's root directory.
-2. Enable the plugin under **Project → Project Settings → Plugins**.
 
 **Dependencies**
 
@@ -208,7 +220,7 @@ Explore the plugin documentation for a deep dive into features:
 
 | ✦ | Plugin | Android | iOS | Latest Release | Downloads | Stars |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/godot-sdk-integrations/godot-admob/main/addon/src/main/icon.png" width="20"> | [Admob](https://github.com/godot-sdk-integrations/godot-admob) | ✅ | ✅ | <a href="https://github.com/godot-sdk-integrations/godot-admob/releases"><img src="https://img.shields.io/github/release-date/godot-sdk-integrations/godot-admob?label=%20" /><img src="https://img.shields.io/github/v/release/godot-sdk-integrations/godot-admob?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-sdk-integrations/godot-admob/stargazers"><img src="https://img.shields.io/github/stars/godot-sdk-integrations/godot-admob?style=plastic&label=%20" /></a> |
+| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-admob/main/addon/src/main/icon.png" width="20"> | [Admob](https://github.com/godot-mobile-plugins/godot-admob) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-admob/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-admob?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-admob?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-admob/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-admob/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-admob/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-admob?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-connection-state/main/addon/src/icon.png" width="20"> | [Connection State](https://github.com/godot-mobile-plugins/godot-connection-state) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-connection-state?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-connection-state?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-connection-state?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="20"> | [Deeplink](https://github.com/godot-mobile-plugins/godot-deeplink) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-deeplink?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-deeplink?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-deeplink?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-firebase/main/addon/src/main/icon.png" width="20"> | [Firebase](https://github.com/godot-mobile-plugins/godot-firebase) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-firebase/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-firebase?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-firebase?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-firebase/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-firebase?style=plastic&label=%20" /></a> |
