@@ -11,6 +11,8 @@ const GOOGLE_IOS_REVERSED_ID = "com.googleusercontent.apps.854928845060-kjgra3jv
 const DISCORD_CLIENT_ID = "1452145666771128534"
 const GITHUB_CLIENT_ID = "Ov23lic9l6wvOe0ykb76"
 const APP_REDIRECT_URI = "oauth2demo://auth/callback"
+# Discord and GitHub client secrets. Not committed: see secrets.example.cfg.
+const SECRETS_PATH = "res://secrets.cfg"
 
 @onready var google_oauth2_node: OAuth2 = $GoogleOAuth2
 @onready var discord_oauth2_node: OAuth2 = $DiscordOAuth2
@@ -26,9 +28,19 @@ const APP_REDIRECT_URI = "oauth2demo://auth/callback"
 
 var _google_client_id: String
 var _active_texture_rect: TextureRect
+var _secrets_warning: String = ""
+
+
+func _enter_tree() -> void:
+	# The OAuth2 nodes read their client secrets in their own _ready(), which runs
+	# before this node's _ready(), so the secrets are set here.
+	_load_client_secrets()
 
 
 func _ready() -> void:
+	if not _secrets_warning.is_empty():
+		_print_to_screen(_secrets_warning, true)
+
 	if OS.has_feature("ios"):
 		_android_texture_rect.hide()
 		_active_texture_rect = _ios_texture_rect
@@ -62,6 +74,25 @@ func _ready() -> void:
 		status_label.text = "Please Log In"
 	else:
 		status_label.text = "Logged in: %s" % ", ".join(active_users)
+
+
+func _load_client_secrets() -> void:
+	var config := ConfigFile.new()
+	var error := config.load(SECRETS_PATH)
+	if error != OK:
+		_secrets_warning = (
+			"Could not load %s (error %d). Discord and GitHub sign-in need it: see secrets.example.cfg."
+			% [SECRETS_PATH, error]
+		)
+		return
+
+	_set_client_secret($DiscordOAuth2, str(config.get_value("discord", "client_secret", "")))
+	_set_client_secret($GitHubOAuth2, str(config.get_value("github", "client_secret", "")))
+
+
+func _set_client_secret(a_node: OAuth2, a_secret: String) -> void:
+	a_node.android_client_secret = a_secret
+	a_node.ios_client_secret = a_secret
 
 
 # UI Button Handlers

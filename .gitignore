@@ -21,6 +21,7 @@ demo/addons/GMPShared/**
 !demo/addons/GMPShared/**/*.uid
 demo/android
 demo/ios
+demo/secrets.cfg
 demo/assets/*Plugin
 demo/assets/splash_screens/*
 !demo/assets/splash_screens/*.png
