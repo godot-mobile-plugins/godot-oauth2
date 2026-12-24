@@ -49,11 +49,11 @@ Call `cancel_auth()` to stop polling, for example when the user closes the sign-
 
 | Provider | Device flow | Setup |
 | :--- | :---: | :--- |
-| Google | ✅ | Create an OAuth client of type **TVs and Limited Input devices**. Google requires the client secret for this client type. |
-| GitHub | ✅ | Enable **Device Flow** in the OAuth app settings. |
-| Auth0 | ✅ | Enable the **Device Code** grant for the application and set the Provider Domain. |
-| Custom | ✅ | Set `provider_device_authorization_endpoint` to the provider's device authorization endpoint. |
-| Apple, Discord, X | ❌ | These providers do not offer the device flow. |
+| Google | :material-checkbox-marked: | Create an OAuth client of type **TVs and Limited Input devices**. Google requires the client secret for this client type. |
+| GitHub | :material-checkbox-marked: | Enable **Device Flow** in the OAuth app settings. |
+| Auth0 | :material-checkbox-marked: | Enable the **Device Code** grant for the application and set the Provider Domain. |
+| Custom | :material-checkbox-marked: | Set `provider_device_authorization_endpoint` to the provider's device authorization endpoint. |
+| Apple, Discord, X | :material-close: | These providers do not offer the device flow. |
 
 When the configured provider has no device authorization endpoint, `authorize_device()` emits `auth_error` with "Device flow is not supported by the configured provider".
 

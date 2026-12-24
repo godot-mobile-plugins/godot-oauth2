@@ -27,6 +27,15 @@ body:
       required: true
 
   - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: >-
+        Optionally attach screenshots to help illustrate the documentation issue.
+    validations:
+      required: false
+
+  - type: textarea
     id: proposed-change
     attributes:
       label: Proposed change
@@ -46,5 +55,5 @@ body:
           required: true
         - label: I have searched the existing discussions
           required: true
-        - label: I have attached links or screenshots for affected sections.
+        - label: I have provided links to the affected documentation sections
           required: true
